@@ -1,0 +1,19 @@
+name: fraud-research
+channels:
+  - defaults
+dependencies:
+  - jupyter
+  - pandas
+  - ipykernel
+  - pip
+  - psutil
+  - python=3.12
+  - scipy
+  - pyarrow
+  - numpy
+  - scikit-learn
+  - xgboost
+  - matplotlib
+  - imbalanced-learn
+  - lightgbm
+prefix: C:\Users\APHRO\miniconda3\envs\fraud-research
