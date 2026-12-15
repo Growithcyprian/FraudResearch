@@ -17,10 +17,11 @@ from scipy.stats import wilcoxon
 
 RUNS = "results/e1_runs.csv"
 CONDITIONS = ["L0", "L1", "L2", "L3"]
-MODELS = ["lr", "rf", "xgb", "lgbm", "mlp"]
+BASELINES = ["lr", "rf", "xgb", "lgbm", "mlp"]
+MODELS = BASELINES + ["baker"]
 NAMES = {
     "lr": "Logistic regression", "rf": "Random forest", "xgb": "XGBoost",
-    "lgbm": "LightGBM", "mlp": "MLP",
+    "lgbm": "LightGBM", "mlp": "MLP", "baker": "Voting ensemble [5]",
 }
 STEPS = [("L0", "L1", "Resampling order"), ("L1", "L2", "Time order"),
          ("L2", "L3", "Duplicates"), ("L0", "L3", "All leaks")]
@@ -50,10 +51,12 @@ def main():
     runs = pd.read_csv(RUNS).drop_duplicates(["condition", "model", "seed"], keep="last")
     n_seeds = runs["seed"].nunique()
     print(f"Loaded {len(runs)} runs ({n_seeds} seeds)\n")
+    present = set(runs["model"])
+    models = [m for m in MODELS if m in present]  # skip models not run yet
 
     # ---- Table 5 -------------------------------------------------------
     rows = []
-    for m in MODELS:
+    for m in models:
         row = {"Model": NAMES[m]}
         sub = runs[runs["model"] == m]
         for c in CONDITIONS:
@@ -72,7 +75,9 @@ def main():
     print(table.to_string(index=False), "\n")
 
     # ---- Wilcoxon tests for each leakage step --------------------------
-    wide = runs.pivot_table(index=["model", "seed"], columns="condition", values="pr_auc")
+    # Tests use the five baselines only (25 model-seed pairs), as in the Methods.
+    base = runs[runs["model"].isin(BASELINES)]
+    wide = base.pivot_table(index=["model", "seed"], columns="condition", values="pr_auc")
     tests = []
     for a, b, label in STEPS:
         diff = wide[a] - wide[b]
@@ -94,15 +99,15 @@ def main():
         print(tests.to_string(index=False), "\n")
 
     # ---- Fig 2 ---------------------------------------------------------
-    fig, axes = plt.subplots(1, 2, figsize=(11, 4), sharey=False)
+    fig, axes = plt.subplots(1, 2, figsize=(12, 4), sharey=False)
     width = 0.2
-    x = np.arange(len(MODELS))
+    x = np.arange(len(models))
     colours = ["#b2182b", "#ef8a62", "#67a9cf", "#2166ac"]
     for ax, metric, title in [(axes[0], "pr_auc", "PR-AUC"),
                               (axes[1], "accuracy", "Accuracy")]:
         for k, c in enumerate(CONDITIONS):
             means, errs = [], [[], []]
-            for m in MODELS:
+            for m in models:
                 vals = runs.loc[(runs["model"] == m) & (runs["condition"] == c), metric]
                 mean, lo, hi = seed_ci(vals)
                 means.append(mean)
@@ -110,7 +115,7 @@ def main():
                 errs[1].append(hi - mean)
             ax.bar(x + (k - 1.5) * width, means, width, yerr=errs,
                    capsize=2, label=c, color=colours[k])
-        ax.set_xticks(x, [NAMES[m] for m in MODELS], rotation=20, ha="right")
+        ax.set_xticks(x, [NAMES[m] for m in models], rotation=20, ha="right")
         ax.set_title(title)
         ax.set_ylim(0.5 if metric == "pr_auc" else 0.95, 1.005)
     axes[0].set_ylabel("Score on the test set")

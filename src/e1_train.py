@@ -188,8 +188,7 @@ def main():
                 if args.save_preds and not args.shuffle_labels:
                     np.savez_compressed(
                         f"results/preds/e1_{cond}_{name}_s{seed}.npz",
-                        y=y_test.astype(np.int8), score=scores.astype(np.float32),
-                        threshold=threshold,
+                        y=y_test.astype(np.int8), score=scores,                        threshold=threshold,
                     )
                 print(
                     f"seed {seed} | {cond} | {name:<5} | PR-AUC {row['pr_auc']:.3f} | "
