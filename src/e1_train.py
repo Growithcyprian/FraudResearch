@@ -99,8 +99,11 @@ def make_model(name, seed):
             hidden_layer_sizes=(64, 32), early_stopping=True,
             max_iter=50, random_state=seed,
         )
-    if name == "baker":
+        if name == "baker":
         return VoteShare(seed=seed)
+    if name in ("du", "lstm"):
+        from e1_neural import make_neural  # needs PyTorch
+        return make_neural(name, seed)
     raise ValueError(f"Unknown model: {name}")
 
 

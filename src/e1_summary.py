@@ -18,11 +18,11 @@ from scipy.stats import wilcoxon
 RUNS = "results/e1_runs.csv"
 CONDITIONS = ["L0", "L1", "L2", "L3"]
 BASELINES = ["lr", "rf", "xgb", "lgbm", "mlp"]
-MODELS = BASELINES + ["baker"]
+MODELS = BASELINES + ["baker", "du", "lstm"]
 NAMES = {
     "lr": "Logistic regression", "rf": "Random forest", "xgb": "XGBoost",
     "lgbm": "LightGBM", "mlp": "MLP", "baker": "Voting ensemble [5]",
-}
+    "du": "Autoencoder + LightGBM [7]", "lstm": "LSTM [6]",}
 STEPS = [("L0", "L1", "Resampling order"), ("L1", "L2", "Time order"),
          ("L2", "L3", "Duplicates"), ("L0", "L3", "All leaks")]
 
