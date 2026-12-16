@@ -3,11 +3,13 @@ r"""E1: train models under L0-L3 and save the scores.
 Run from the project folder:
     python src\e1_train.py --models lr                      (quick test)
     python src\e1_train.py --models baker --seeds 0         (Baker et al. voting ensemble)
+    python src\e1_train.py --models du lstm --seeds 0 --save-preds (Du et al. and Sulaiman et al.)
     python src\e1_train.py --seeds 0 --save-preds           (seed 0 again, saving test predictions)
     python src\e1_train.py --models lr xgb --shuffle-labels (negative control)
 Scores go to results\e1_runs.csv (results\e1_control_runs.csv for the control).
 Test predictions go to results\preds\ (not uploaded to GitHub).
 """
+import torch  # load PyTorch first: avoids a DLL clash on Windows
 import argparse
 import os
 import time
@@ -99,7 +101,7 @@ def make_model(name, seed):
             hidden_layer_sizes=(64, 32), early_stopping=True,
             max_iter=50, random_state=seed,
         )
-        if name == "baker":
+    if name == "baker":
         return VoteShare(seed=seed)
     if name in ("du", "lstm"):
         from e1_neural import make_neural  # needs PyTorch
@@ -191,7 +193,8 @@ def main():
                 if args.save_preds and not args.shuffle_labels:
                     np.savez_compressed(
                         f"results/preds/e1_{cond}_{name}_s{seed}.npz",
-                        y=y_test.astype(np.int8), score=scores,                        threshold=threshold,
+                        y=y_test.astype(np.int8), score=scores,
+                        threshold=threshold,
                     )
                 print(
                     f"seed {seed} | {cond} | {name:<5} | PR-AUC {row['pr_auc']:.3f} | "
