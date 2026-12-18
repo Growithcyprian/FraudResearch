@@ -99,7 +99,7 @@ def main():
         print(tests.to_string(index=False), "\n")
 
     # ---- Fig 2 ---------------------------------------------------------
-    fig, axes = plt.subplots(1, 2, figsize=(12, 4), sharey=False)
+    fig, axes = plt.subplots(1, 2, figsize=(14, 5), sharey=False)
     width = 0.2
     x = np.arange(len(models))
     colours = ["#b2182b", "#ef8a62", "#67a9cf", "#2166ac"]
@@ -115,7 +115,7 @@ def main():
                 errs[1].append(hi - mean)
             ax.bar(x + (k - 1.5) * width, means, width, yerr=errs,
                    capsize=2, label=c, color=colours[k])
-        ax.set_xticks(x, [NAMES[m] for m in models], rotation=20, ha="right")
+        ax.set_xticks(x, [NAMES[m] for m in models], rotation=35, ha="right", rotation_mode="anchor")
         ax.set_title(title)
         ax.set_ylim(0.5 if metric == "pr_auc" else 0.95, 1.005)
     axes[0].set_ylabel("Score on the test set")
