@@ -1,0 +1,3 @@
+direction,test_frauds,in_period,transfer,drop,share_drop_above_0
+forward,22,0.712 (0.495 to 0.894),0.640 (0.424 to 0.837),0.073 (0.008 to 0.169),98%
+backward,35,0.805 (0.668 to 0.924),0.803 (0.667 to 0.922),0.002 (-0.047 to 0.049),52%

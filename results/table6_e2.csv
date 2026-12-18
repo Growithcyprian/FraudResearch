@@ -1,0 +1,2 @@
+Dataset,Best model,Late in-period,Early -> late,Early in-period,Late -> early,Asymmetry
+European (day 1 / day 2),"LightGBM, SMOTE",0.712,0.639,0.805,0.803,0.070

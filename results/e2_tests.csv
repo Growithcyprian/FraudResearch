@@ -1,0 +1,4 @@
+Quantity,Mean,Median,Combinations > 0,Wilcoxon p,Holm p
+Forward drop (day 1 -> day 2),0.024,0.018,11/20,0.2,0.4
+Backward drop (day 2 -> day 1),0.064,0.015,16/20,0.03,0.089
+Asymmetry (forward - backward),-0.04,0.019,11/20,0.9,0.9
