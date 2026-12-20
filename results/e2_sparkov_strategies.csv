@@ -1,0 +1,5 @@
+strategy,late_in,early_in,fwd,bwd,fwd_drop,bwd_drop
+none,0.868,0.886,0.83,0.88,0.012,0.006
+SMOTE,0.861,0.891,0.856,0.878,0.01,0.011
+undersampling,0.76,0.784,0.757,0.788,0.002,0.008
+class weights,0.874,0.899,0.853,0.879,0.013,0.007

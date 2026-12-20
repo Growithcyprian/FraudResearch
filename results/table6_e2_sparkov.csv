@@ -1,0 +1,2 @@
+Dataset,Best model,Late in-period,Early -> late,Early in-period,Late -> early,Asymmetry
+Sparkov (2019 / 2020),"XGBoost, class weights",0.890,0.883,0.907,0.891,-0.008

@@ -1,0 +1,4 @@
+Quantity,Mean,Median,Combinations > 0,Wilcoxon p,Holm p
+Forward drop (2019 -> 2020),0.002,0.009,16/20,0.033,0.066
+Backward drop (2020 -> 2019),0.015,0.008,15/20,0.0032,0.0095
+Asymmetry (forward - backward),-0.013,0.002,12/20,0.67,0.67

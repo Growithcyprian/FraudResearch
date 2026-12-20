@@ -1,9 +1,11 @@
-r"""E2 summary: Table 6 (European row), full results (S2 Table), tests and
-a paired test-set bootstrap for the best model.
+r"""E2 summary: Table 6 row, full results (S2 Table), tests and a paired
+test-set bootstrap for the best model, for one dataset.
 
-Run from the project folder after e2_time.py has finished:
-    python src\e2_summary.py
+Run from the project folder:
+    python src\e2_summary.py                       (European, day 1 / day 2)
+    python src\e2_summary.py --dataset sparkov     (Sparkov, 2019 / 2020)
 """
+import argparse
 import numpy as np
 import pandas as pd
 from scipy.stats import wilcoxon
@@ -12,7 +14,13 @@ from sklearn.metrics import average_precision_score
 from e1_conditions import FEATURES, TARGET, time_split
 from e2_time import fit, periods
 
-RUNS = "results/e2_runs.csv"
+# early period, late period, runs file, output prefix, Table 6 label
+DATASETS = {
+    "european": ("day1", "day2", "results/e2_runs.csv", "e2",
+                 "European (day 1 / day 2)"),
+    "sparkov": ("2019", "2020", "results/e2_sparkov_runs.csv", "e2_sparkov",
+                "Sparkov (2019 / 2020)"),
+}
 NAMES = {"lr": "Logistic regression", "rf": "Random forest", "xgb": "XGBoost",
          "lgbm": "LightGBM", "mlp": "MLP"}
 STRATS = {"none": "none", "weights": "class weights", "smote": "SMOTE",
@@ -43,15 +51,15 @@ def holm(p):
     return out
 
 
-def per_seed(runs):
+def per_seed(runs, early, late):
     """One row per model x strategy x seed with the four scores and drops."""
     key = ["model", "strategy", "seed"]
     get = lambda s, t: runs[(runs.source == s) & (runs.target == t)].set_index(key).pr_auc
     d = pd.DataFrame({
-        "late_in": get("day2", "day2"),      # day 2 in-period
-        "fwd": get("day1", "day2"),          # day 1 -> day 2
-        "early_in": get("day1", "day1"),     # day 1 in-period
-        "bwd": get("day2", "day1"),          # day 2 -> day 1
+        "late_in": get(late, late),          # late period, in-period
+        "fwd": get(early, late),             # early -> late
+        "early_in": get(early, early),       # early period, in-period
+        "bwd": get(late, early),             # late -> early
     }).reset_index()
     d["fwd_drop"] = d.late_in - d.fwd
     d["bwd_drop"] = d.early_in - d.bwd
@@ -59,18 +67,29 @@ def per_seed(runs):
     return d
 
 
-def paired_bootstrap(model, strategy, seed=0):
+def load_splits(dataset):
+    """Return (splits by period, feature list, label column)."""
+    if dataset == "european":
+        return {k: time_split(v) for k, v in periods().items()}, FEATURES, TARGET
+    import e2_sparkov
+    df, features = e2_sparkov.load()
+    years = {"2019": df[df.time.dt.year == 2019], "2020": df[df.time.dt.year == 2020]}
+    return ({k: e2_sparkov.time_split(v) for k, v in years.items()},
+            features, e2_sparkov.TARGET)
+
+
+def paired_bootstrap(dataset, early, late, model, strategy, seed=0):
     """Refit the four models and bootstrap the shared test rows."""
-    splits = {k: time_split(v) for k, v in periods().items()}
+    splits, feats, target = load_splits(dataset)
     rng = np.random.default_rng(seed)
     rows = []
-    for label, src, tgt in [("forward", "day1", "day2"), ("backward", "day2", "day1")]:
+    for label, src, tgt in [("forward", early, late), ("backward", late, early)]:
         test = splits[tgt][2]
-        y = test[TARGET].to_numpy()
-        s_tr = fit(model, strategy, seed, splits[src][0][FEATURES], splits[src][0][TARGET]) \
-            .predict_proba(test[FEATURES])[:, 1]
-        s_in = fit(model, strategy, seed, splits[tgt][0][FEATURES], splits[tgt][0][TARGET]) \
-            .predict_proba(test[FEATURES])[:, 1]
+        y = test[target].to_numpy()
+        s_tr = fit(model, strategy, seed, splits[src][0][feats], splits[src][0][target]) \
+            .predict_proba(test[feats])[:, 1]
+        s_in = fit(model, strategy, seed, splits[tgt][0][feats], splits[tgt][0][target]) \
+            .predict_proba(test[feats])[:, 1]
         drops, ins, trs = [], [], []
         while len(drops) < N_BOOT:
             i = rng.integers(0, len(y), len(y))
@@ -92,17 +111,22 @@ def paired_bootstrap(model, strategy, seed=0):
 
 
 def main():
-    runs = pd.read_csv(RUNS)
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dataset", choices=list(DATASETS), default="european")
+    args = ap.parse_args()
+    early, late, runs_file, prefix, label = DATASETS[args.dataset]
+
+    runs = pd.read_csv(runs_file, dtype={"source": str, "target": str})
     runs = runs.drop_duplicates(subset=["source", "target", "model", "strategy", "seed"], keep="last")
-    d = per_seed(runs)
+    d = per_seed(runs, early, late)
     print(f"Loaded {len(runs)} runs ({d.seed.nunique()} seeds)\n")
 
     # Full results: every model x strategy (S2 Table)
     full = []
     for (m, s), g in d.groupby(["model", "strategy"], sort=False):
         row = {"Model": NAMES[m], "Imbalance": STRATS[s]}
-        for col, name in [("late_in", "Day 2 in-period"), ("fwd", "Day 1 -> day 2"),
-                          ("early_in", "Day 1 in-period"), ("bwd", "Day 2 -> day 1"),
+        for col, name in [("late_in", "Late in-period"), ("fwd", "Early -> late"),
+                          ("early_in", "Early in-period"), ("bwd", "Late -> early"),
                           ("fwd_drop", "Forward drop"), ("bwd_drop", "Backward drop"),
                           ("asym", "Asymmetry")]:
             row[name] = fmt(g[col].mean(), seed_ci(g[col]))
@@ -111,14 +135,15 @@ def main():
         full.append(row)
     full = pd.DataFrame(full)
     pd.set_option("display.width", 250)
-    print("S2 Table (E2). PR-AUC, mean over seeds (95% CI)")
+    print(f"S2 Table (E2, {label}; early = {early}, late = {late}). "
+          "PR-AUC, mean over seeds (95% CI)")
     print(full.drop(columns=["_in_mean", "_m", "_s"]).to_string(index=False))
 
     # Best combination = highest mean in-period PR-AUC over both days
     best = full.loc[full._in_mean.idxmax()]
     g = d[(d.model == best._m) & (d.strategy == best._s)]
     table6 = pd.DataFrame([{
-        "Dataset": "European (day 1 / day 2)",
+        "Dataset": label,
         "Best model": f"{best.Model}, {best.Imbalance}",
         "Late in-period": f"{g.late_in.mean():.3f}",
         "Early -> late": f"{g.fwd.mean():.3f}",
@@ -132,11 +157,11 @@ def main():
     # Drops over all 20 model x strategy combinations (seed means)
     combo = d.groupby(["model", "strategy"])[["fwd_drop", "bwd_drop", "asym"]].mean()
     tests = []
-    for col, label in [("fwd_drop", "Forward drop (day 1 -> day 2)"),
-                       ("bwd_drop", "Backward drop (day 2 -> day 1)"),
-                       ("asym", "Asymmetry (forward - backward)")]:
+    for col, name in [("fwd_drop", f"Forward drop ({early} -> {late})"),
+                      ("bwd_drop", f"Backward drop ({late} -> {early})"),
+                      ("asym", "Asymmetry (forward - backward)")]:
         v = combo[col]
-        tests.append({"Quantity": label, "Mean": round(v.mean(), 3),
+        tests.append({"Quantity": name, "Mean": round(v.mean(), 3),
                       "Median": round(v.median(), 3),
                       "Combinations > 0": f"{(v > 0).sum()}/{len(v)}",
                       "Wilcoxon p": wilcoxon(v).pvalue})
@@ -154,16 +179,18 @@ def main():
 
     print(f"\nPaired test-set bootstrap ({N_BOOT} resamples) for "
           f"{best.Model}, {best.Imbalance}, seed 0 ...")
-    boot = paired_bootstrap(best._m, best._s)
+    boot = paired_bootstrap(args.dataset, early, late, best._m, best._s)
     print(boot.to_string(index=False))
 
-    full.drop(columns=["_in_mean", "_m", "_s"]).to_csv("results/s2_e2.csv", index=False)
-    table6.to_csv("results/table6_e2.csv", index=False)
-    tests.to_csv("results/e2_tests.csv", index=False)
-    strat.to_csv("results/e2_strategies.csv")
-    boot.to_csv("results/e2_bootstrap.csv", index=False)
-    print("\nSaved results/s2_e2.csv, table6_e2.csv, e2_tests.csv, "
-          "e2_strategies.csv and e2_bootstrap.csv")
+    s2 = "s2_e2" if prefix == "e2" else f"s2_{prefix}"
+    t6 = "table6_e2" if prefix == "e2" else f"table6_{prefix}"
+    full.drop(columns=["_in_mean", "_m", "_s"]).to_csv(f"results/{s2}.csv", index=False)
+    table6.to_csv(f"results/{t6}.csv", index=False)
+    tests.to_csv(f"results/{prefix}_tests.csv", index=False)
+    strat.to_csv(f"results/{prefix}_strategies.csv")
+    boot.to_csv(f"results/{prefix}_bootstrap.csv", index=False)
+    print(f"\nSaved results/{s2}.csv, {t6}.csv, {prefix}_tests.csv, "
+          f"{prefix}_strategies.csv and {prefix}_bootstrap.csv")
 
 
 if __name__ == "__main__":
