@@ -1,0 +1,2 @@
+Dataset,Best model,Late in-period,Early -> late,Early in-period,Late -> early,Asymmetry
+IEEE-CIS (first / second half),"XGBoost, none",0.542,0.464,0.576,0.568,0.070
