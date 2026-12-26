@@ -4,6 +4,8 @@ test-set bootstrap for the best model, for one dataset.
 Run from the project folder:
     python src\e2_summary.py                       (European, day 1 / day 2)
     python src\e2_summary.py --dataset sparkov     (Sparkov, 2019 / 2020)
+    python src\e2_summary.py --dataset ieee        (IEEE-CIS, first / second half)
+    python src\e2_summary.py --dataset lendingclub (Lending Club, 2007-13 / 2014-15)
 """
 import argparse
 import numpy as np
@@ -20,6 +22,10 @@ DATASETS = {
                  "European (day 1 / day 2)"),
     "sparkov": ("2019", "2020", "results/e2_sparkov_runs.csv", "e2_sparkov",
                 "Sparkov (2019 / 2020)"),
+    "ieee": ("first", "second", "results/e2_ieee_runs.csv", "e2_ieee",
+             "IEEE-CIS (first / second half)"),
+    "lendingclub": ("early", "late", "results/e2_lendingclub_runs.csv",
+                    "e2_lendingclub", "Lending Club (2007-2013 / 2014-2015)"),
 }
 NAMES = {"lr": "Logistic regression", "rf": "Random forest", "xgb": "XGBoost",
          "lgbm": "LightGBM", "mlp": "MLP"}
@@ -68,28 +74,36 @@ def per_seed(runs, early, late):
 
 
 def load_splits(dataset):
-    """Return (splits by period, feature list, label column)."""
+    """Return (splits by period, feature list, label column, gap filler or None)."""
     if dataset == "european":
-        return {k: time_split(v) for k, v in periods().items()}, FEATURES, TARGET
+        return {k: time_split(v) for k, v in periods().items()}, FEATURES, TARGET, None
+    if dataset in ("ieee", "lendingclub"):
+        import e2_more
+        return e2_more.load_splits(dataset) + (e2_more.filled,)
     import e2_sparkov
     df, features = e2_sparkov.load()
     years = {"2019": df[df.time.dt.year == 2019], "2020": df[df.time.dt.year == 2020]}
     return ({k: e2_sparkov.time_split(v) for k, v in years.items()},
-            features, e2_sparkov.TARGET)
+            features, e2_sparkov.TARGET, None)
 
 
 def paired_bootstrap(dataset, early, late, model, strategy, seed=0):
     """Refit the four models and bootstrap the shared test rows."""
-    splits, feats, target = load_splits(dataset)
+    splits, feats, target, filler = load_splits(dataset)
     rng = np.random.default_rng(seed)
     rows = []
     for label, src, tgt in [("forward", early, late), ("backward", late, early)]:
         test = splits[tgt][2]
         y = test[target].to_numpy()
-        s_tr = fit(model, strategy, seed, splits[src][0][feats], splits[src][0][target]) \
-            .predict_proba(test[feats])[:, 1]
-        s_in = fit(model, strategy, seed, splits[tgt][0][feats], splits[tgt][0][target]) \
-            .predict_proba(test[feats])[:, 1]
+        scores = []
+        for train in (splits[src][0], splits[tgt][0]):      # transfer, then in-period
+            if filler is None:
+                X_tr, X_te = train[feats], test[feats]
+            else:
+                X_tr, X_te = filler(train, test, features=feats)
+            scores.append(fit(model, strategy, seed, X_tr, train[target])
+                          .predict_proba(X_te)[:, 1])
+        s_tr, s_in = scores
         drops, ins, trs = [], [], []
         while len(drops) < N_BOOT:
             i = rng.integers(0, len(y), len(y))
