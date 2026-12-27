@@ -1,0 +1,2 @@
+Dataset,Best model,Late in-period,Early -> late,Early in-period,Late -> early,Asymmetry
+Lending Club (2007-2013 / 2014-2015),"LightGBM, class weights",0.285,0.257,0.201,0.208,0.036

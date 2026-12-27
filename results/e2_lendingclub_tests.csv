@@ -1,0 +1,4 @@
+Quantity,Mean,Median,Combinations > 0,Wilcoxon p,Holm p
+Forward drop (early -> late),0.024,0.024,20/20,1.9e-06,5.7e-06
+Backward drop (late -> early),-0.007,-0.006,0/20,1.9e-06,5.7e-06
+Asymmetry (forward - backward),0.031,0.029,20/20,1.9e-06,5.7e-06
