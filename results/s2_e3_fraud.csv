@@ -1,0 +1,41 @@
+model,strategy,seed,full_in,harm_in,cross,src_in,harm_loss,shift_loss,direction
+LightGBM,none,2.0,0.6801,0.618,0.0493,0.8296,0.0621,0.5687,BankSim -> Sparkov
+LightGBM,SMOTE,2.0,0.8911,0.7629,0.0755,0.8187,0.1282,0.6874,BankSim -> Sparkov
+LightGBM,undersampling,2.0,0.8484,0.6714,0.0471,0.7977,0.177,0.6243,BankSim -> Sparkov
+LightGBM,class weights,2.0,0.8891,0.7151,0.1233,0.8316,0.1741,0.5918,BankSim -> Sparkov
+Logistic regression,none,2.0,0.4177,0.2973,0.1586,0.7463,0.1204,0.1387,BankSim -> Sparkov
+Logistic regression,SMOTE,2.0,0.1621,0.1564,0.1276,0.7005,0.0057,0.0288,BankSim -> Sparkov
+Logistic regression,undersampling,2.0,0.1607,0.1554,0.0989,0.6635,0.0053,0.0565,BankSim -> Sparkov
+Logistic regression,class weights,2.0,0.1617,0.156,0.12,0.6872,0.0058,0.036,BankSim -> Sparkov
+MLP,none,2.0,0.8824,0.7685,0.0419,0.8333,0.1139,0.7266,BankSim -> Sparkov
+MLP,SMOTE,2.0,0.8447,0.7329,0.0073,0.7893,0.1119,0.7255,BankSim -> Sparkov
+MLP,undersampling,2.0,0.7537,0.6502,0.0034,0.7603,0.1035,0.6468,BankSim -> Sparkov
+MLP,class weights,2.0,0.8627,0.7182,0.004,0.8152,0.1445,0.7143,BankSim -> Sparkov
+Random forest,none,2.0,0.8929,0.7797,0.0815,0.8354,0.1132,0.6982,BankSim -> Sparkov
+Random forest,SMOTE,2.0,0.8877,0.7273,0.0207,0.7742,0.1604,0.7066,BankSim -> Sparkov
+Random forest,undersampling,2.0,0.8268,0.6099,0.0382,0.765,0.2169,0.5717,BankSim -> Sparkov
+Random forest,class weights,2.0,0.8963,0.7604,0.0782,0.823,0.1359,0.6822,BankSim -> Sparkov
+XGBoost,none,2.0,0.8921,0.7387,0.0969,0.8294,0.1533,0.6418,BankSim -> Sparkov
+XGBoost,SMOTE,2.0,0.8951,0.759,0.0648,0.8163,0.1361,0.6942,BankSim -> Sparkov
+XGBoost,undersampling,2.0,0.8494,0.6532,0.0563,0.7958,0.1962,0.597,BankSim -> Sparkov
+XGBoost,class weights,2.0,0.902,0.7604,0.102,0.8358,0.1416,0.6584,BankSim -> Sparkov
+LightGBM,none,2.0,0.9531,0.8296,0.0118,0.618,0.1236,0.8178,Sparkov -> BankSim
+LightGBM,SMOTE,2.0,0.9486,0.8187,0.0116,0.7629,0.1299,0.8072,Sparkov -> BankSim
+LightGBM,undersampling,2.0,0.9227,0.7977,0.0193,0.6714,0.125,0.7784,Sparkov -> BankSim
+LightGBM,class weights,2.0,0.954,0.8316,0.0097,0.7151,0.1224,0.8219,Sparkov -> BankSim
+Logistic regression,none,2.0,0.9137,0.7463,0.655,0.2973,0.1674,0.0913,Sparkov -> BankSim
+Logistic regression,SMOTE,2.0,0.8988,0.7005,0.2892,0.1564,0.1983,0.4113,Sparkov -> BankSim
+Logistic regression,undersampling,2.0,0.8602,0.6635,0.2906,0.1554,0.1967,0.3728,Sparkov -> BankSim
+Logistic regression,class weights,2.0,0.8949,0.6872,0.2906,0.156,0.2077,0.3966,Sparkov -> BankSim
+MLP,none,2.0,0.9499,0.8333,0.0084,0.7685,0.1167,0.8249,Sparkov -> BankSim
+MLP,SMOTE,2.0,0.9238,0.7893,0.0075,0.7329,0.1345,0.7818,Sparkov -> BankSim
+MLP,undersampling,2.0,0.7809,0.7603,0.0094,0.6502,0.0205,0.7509,Sparkov -> BankSim
+MLP,class weights,2.0,0.9357,0.8152,0.0113,0.7182,0.1205,0.8039,Sparkov -> BankSim
+Random forest,none,2.0,0.9495,0.8354,0.0096,0.7797,0.1141,0.8258,Sparkov -> BankSim
+Random forest,SMOTE,2.0,0.9346,0.7742,0.0093,0.7273,0.1603,0.7649,Sparkov -> BankSim
+Random forest,undersampling,2.0,0.9012,0.765,0.0111,0.6099,0.1362,0.7539,Sparkov -> BankSim
+Random forest,class weights,2.0,0.9467,0.823,0.0092,0.7604,0.1237,0.8138,Sparkov -> BankSim
+XGBoost,none,2.0,0.9521,0.8294,0.0105,0.7387,0.1227,0.8189,Sparkov -> BankSim
+XGBoost,SMOTE,2.0,0.9472,0.8163,0.0104,0.759,0.1309,0.8059,Sparkov -> BankSim
+XGBoost,undersampling,2.0,0.9222,0.7958,0.0108,0.6532,0.1264,0.7849,Sparkov -> BankSim
+XGBoost,class weights,2.0,0.9517,0.8358,0.0102,0.7604,0.1159,0.8257,Sparkov -> BankSim

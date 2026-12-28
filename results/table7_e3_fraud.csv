@@ -1,0 +1,3 @@
+Source -> target,Model,Full-feature in-domain,Harmonised in-domain,Cross-dataset,Harmonisation loss,Shift loss,Cross 95% CI,Cross / chance
+BankSim -> Sparkov,"XGBoost, class weights",0.902,0.760,0.102,0.142,0.658,0.102 to 0.102,28.0x
+Sparkov -> BankSim,"Random forest, none",0.950,0.835,0.010,0.114,0.826,0.009 to 0.010,0.9x
