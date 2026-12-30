@@ -1,0 +1,56 @@
+Loaded 600 rows (5 seeds)
+
+Chance level (positive rate of each test set): BankSim 0.0108, Sparkov 0.0036
+
+BankSim -> Sparkov: median over 20 combinations: harmonised in-domain 0.717, cross 0.070, shift loss 0.644; combinations with cross below 2x chance: 2/20; best cross: Logistic regression, none = 0.159
+Sparkov -> BankSim: median over 20 combinations: harmonised in-domain 0.806, cross 0.011, shift loss 0.794; combinations with cross below 2x chance: 16/20; best cross: Logistic regression, none = 0.655
+
+Table 7. Cross-dataset transfer (E3), PR-AUC, mean over seeds
+  Source -> target                  Model Full-feature in-domain Harmonised in-domain Cross-dataset Harmonisation loss Shift loss   Cross 95% CI Cross / chance
+BankSim -> Sparkov XGBoost, class weights                  0.902                0.760         0.102              0.142      0.658 0.102 to 0.102          28.0x
+Sparkov -> BankSim    Random forest, none                  0.950                0.835         0.010              0.114      0.826 0.009 to 0.010           0.9x
+
+All combinations (seed means)
+         direction               model      strategy  src_in  harm_in  cross  full_in  harm_loss  shift_loss
+BankSim -> Sparkov            LightGBM          none   0.830    0.618  0.049    0.680      0.062       0.569
+BankSim -> Sparkov            LightGBM         SMOTE   0.819    0.763  0.076    0.891      0.128       0.687
+BankSim -> Sparkov            LightGBM undersampling   0.798    0.671  0.047    0.848      0.177       0.624
+BankSim -> Sparkov            LightGBM class weights   0.832    0.715  0.123    0.889      0.174       0.592
+BankSim -> Sparkov Logistic regression          none   0.746    0.297  0.159    0.418      0.120       0.139
+BankSim -> Sparkov Logistic regression         SMOTE   0.701    0.156  0.128    0.162      0.006       0.029
+BankSim -> Sparkov Logistic regression undersampling   0.663    0.155  0.099    0.161      0.005       0.056
+BankSim -> Sparkov Logistic regression class weights   0.687    0.156  0.120    0.162      0.006       0.036
+BankSim -> Sparkov                 MLP          none   0.833    0.769  0.042    0.882      0.114       0.727
+BankSim -> Sparkov                 MLP         SMOTE   0.789    0.733  0.007    0.845      0.112       0.726
+BankSim -> Sparkov                 MLP undersampling   0.760    0.650  0.003    0.754      0.104       0.647
+BankSim -> Sparkov                 MLP class weights   0.815    0.718  0.004    0.863      0.144       0.714
+BankSim -> Sparkov       Random forest          none   0.835    0.780  0.081    0.893      0.113       0.698
+BankSim -> Sparkov       Random forest         SMOTE   0.774    0.727  0.021    0.888      0.160       0.707
+BankSim -> Sparkov       Random forest undersampling   0.765    0.610  0.038    0.827      0.217       0.572
+BankSim -> Sparkov       Random forest class weights   0.823    0.760  0.078    0.896      0.136       0.682
+BankSim -> Sparkov             XGBoost          none   0.829    0.739  0.097    0.892      0.153       0.642
+BankSim -> Sparkov             XGBoost         SMOTE   0.816    0.759  0.065    0.895      0.136       0.694
+BankSim -> Sparkov             XGBoost undersampling   0.796    0.653  0.056    0.849      0.196       0.597
+BankSim -> Sparkov             XGBoost class weights   0.836    0.760  0.102    0.902      0.142       0.658
+Sparkov -> BankSim            LightGBM          none   0.618    0.830  0.012    0.953      0.124       0.818
+Sparkov -> BankSim            LightGBM         SMOTE   0.763    0.819  0.012    0.949      0.130       0.807
+Sparkov -> BankSim            LightGBM undersampling   0.671    0.798  0.019    0.923      0.125       0.778
+Sparkov -> BankSim            LightGBM class weights   0.715    0.832  0.010    0.954      0.122       0.822
+Sparkov -> BankSim Logistic regression          none   0.297    0.746  0.655    0.914      0.167       0.091
+Sparkov -> BankSim Logistic regression         SMOTE   0.156    0.701  0.289    0.899      0.198       0.411
+Sparkov -> BankSim Logistic regression undersampling   0.155    0.663  0.291    0.860      0.197       0.373
+Sparkov -> BankSim Logistic regression class weights   0.156    0.687  0.291    0.895      0.208       0.397
+Sparkov -> BankSim                 MLP          none   0.769    0.833  0.008    0.950      0.117       0.825
+Sparkov -> BankSim                 MLP         SMOTE   0.733    0.789  0.007    0.924      0.135       0.782
+Sparkov -> BankSim                 MLP undersampling   0.650    0.760  0.009    0.781      0.021       0.751
+Sparkov -> BankSim                 MLP class weights   0.718    0.815  0.011    0.936      0.121       0.804
+Sparkov -> BankSim       Random forest          none   0.780    0.835  0.010    0.950      0.114       0.826
+Sparkov -> BankSim       Random forest         SMOTE   0.727    0.774  0.009    0.935      0.160       0.765
+Sparkov -> BankSim       Random forest undersampling   0.610    0.765  0.011    0.901      0.136       0.754
+Sparkov -> BankSim       Random forest class weights   0.760    0.823  0.009    0.947      0.124       0.814
+Sparkov -> BankSim             XGBoost          none   0.739    0.829  0.011    0.952      0.123       0.819
+Sparkov -> BankSim             XGBoost         SMOTE   0.759    0.816  0.010    0.947      0.131       0.806
+Sparkov -> BankSim             XGBoost undersampling   0.653    0.796  0.011    0.922      0.126       0.785
+Sparkov -> BankSim             XGBoost class weights   0.760    0.836  0.010    0.952      0.116       0.826
+
+Saved results/table7_e3_fraud.csv and results/s2_e3_fraud.csv
