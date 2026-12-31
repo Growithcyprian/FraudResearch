@@ -1,0 +1,241 @@
+experiment,direction,model,strategy,drop,mean_ks,mean_psi,domain_auc,rate_change
+E2,European day1 -> day2,lgbm,none,-0.5489,0.1628,0.2862,0.9978,0.0015
+E2,European day1 -> day2,lgbm,smote,0.0728,0.1628,0.2862,0.9978,0.0015
+E2,European day1 -> day2,lgbm,under,-0.1579,0.1628,0.2862,0.9978,0.0015
+E2,European day1 -> day2,lgbm,weights,-0.0103,0.1628,0.2862,0.9978,0.0015
+E2,European day1 -> day2,lr,none,0.4357,0.1628,0.2862,0.9978,0.0015
+E2,European day1 -> day2,lr,smote,0.2236,0.1628,0.2862,0.9978,0.0015
+E2,European day1 -> day2,lr,under,-0.0275,0.1628,0.2862,0.9978,0.0015
+E2,European day1 -> day2,lr,weights,0.1963,0.1628,0.2862,0.9978,0.0015
+E2,European day1 -> day2,mlp,none,0.0825,0.1628,0.2862,0.9978,0.0015
+E2,European day1 -> day2,mlp,smote,0.0856,0.1628,0.2862,0.9978,0.0015
+E2,European day1 -> day2,mlp,under,-0.0008,0.1628,0.2862,0.9978,0.0015
+E2,European day1 -> day2,mlp,weights,-0.0024,0.1628,0.2862,0.9978,0.0015
+E2,European day1 -> day2,rf,none,0.0594,0.1628,0.2862,0.9978,0.0015
+E2,European day1 -> day2,rf,smote,-0.0107,0.1628,0.2862,0.9978,0.0015
+E2,European day1 -> day2,rf,under,-0.0288,0.1628,0.2862,0.9978,0.0015
+E2,European day1 -> day2,rf,weights,0.0042,0.1628,0.2862,0.9978,0.0015
+E2,European day1 -> day2,xgb,none,0.0655,0.1628,0.2862,0.9978,0.0015
+E2,European day1 -> day2,xgb,smote,0.0317,0.1628,0.2862,0.9978,0.0015
+E2,European day1 -> day2,xgb,under,-0.0407,0.1628,0.2862,0.9978,0.0015
+E2,European day1 -> day2,xgb,weights,0.0419,0.1628,0.2862,0.9978,0.0015
+E2,European day2 -> day1,lgbm,none,0.7298,0.1648,0.3595,0.9978,0.0003
+E2,European day2 -> day1,lgbm,smote,0.0027,0.1648,0.3595,0.9978,0.0003
+E2,European day2 -> day1,lgbm,under,0.0092,0.1648,0.3595,0.9978,0.0003
+E2,European day2 -> day1,lgbm,weights,0.064,0.1648,0.3595,0.9978,0.0003
+E2,European day2 -> day1,lr,none,-0.0758,0.1648,0.3595,0.9978,0.0003
+E2,European day2 -> day1,lr,smote,0.0898,0.1648,0.3595,0.9978,0.0003
+E2,European day2 -> day1,lr,under,0.2075,0.1648,0.3595,0.9978,0.0003
+E2,European day2 -> day1,lr,weights,0.0772,0.1648,0.3595,0.9978,0.0003
+E2,European day2 -> day1,mlp,none,0.0622,0.1648,0.3595,0.9978,0.0003
+E2,European day2 -> day1,mlp,smote,-0.0716,0.1648,0.3595,0.9978,0.0003
+E2,European day2 -> day1,mlp,under,0.0197,0.1648,0.3595,0.9978,0.0003
+E2,European day2 -> day1,mlp,weights,-0.0437,0.1648,0.3595,0.9978,0.0003
+E2,European day2 -> day1,rf,none,0.0081,0.1648,0.3595,0.9978,0.0003
+E2,European day2 -> day1,rf,smote,0.0034,0.1648,0.3595,0.9978,0.0003
+E2,European day2 -> day1,rf,under,0.0589,0.1648,0.3595,0.9978,0.0003
+E2,European day2 -> day1,rf,weights,0.0079,0.1648,0.3595,0.9978,0.0003
+E2,European day2 -> day1,xgb,none,0.0153,0.1648,0.3595,0.9978,0.0003
+E2,European day2 -> day1,xgb,smote,0.0138,0.1648,0.3595,0.9978,0.0003
+E2,European day2 -> day1,xgb,under,0.1143,0.1648,0.3595,0.9978,0.0003
+E2,European day2 -> day1,xgb,weights,-0.0169,0.1648,0.3595,0.9978,0.0003
+E2,Sparkov 2019 -> 2020,lgbm,none,-0.045,0.0097,0.0045,0.8825,0.0035
+E2,Sparkov 2019 -> 2020,lgbm,smote,0.0094,0.0097,0.0045,0.8825,0.0035
+E2,Sparkov 2019 -> 2020,lgbm,under,0.0039,0.0097,0.0045,0.8825,0.0035
+E2,Sparkov 2019 -> 2020,lgbm,weights,0.0234,0.0097,0.0045,0.8825,0.0035
+E2,Sparkov 2019 -> 2020,lr,none,-0.009,0.0097,0.0045,0.8825,0.0035
+E2,Sparkov 2019 -> 2020,lr,smote,0.0125,0.0097,0.0045,0.8825,0.0035
+E2,Sparkov 2019 -> 2020,lr,under,0.004,0.0097,0.0045,0.8825,0.0035
+E2,Sparkov 2019 -> 2020,lr,weights,0.0127,0.0097,0.0045,0.8825,0.0035
+E2,Sparkov 2019 -> 2020,mlp,none,0.0089,0.0097,0.0045,0.8825,0.0035
+E2,Sparkov 2019 -> 2020,mlp,smote,0.0133,0.0097,0.0045,0.8825,0.0035
+E2,Sparkov 2019 -> 2020,mlp,under,-0.1149,0.0097,0.0045,0.8825,0.0035
+E2,Sparkov 2019 -> 2020,mlp,weights,0.0071,0.0097,0.0045,0.8825,0.0035
+E2,Sparkov 2019 -> 2020,rf,none,0.0169,0.0097,0.0045,0.8825,0.0035
+E2,Sparkov 2019 -> 2020,rf,smote,0.0045,0.0097,0.0045,0.8825,0.0035
+E2,Sparkov 2019 -> 2020,rf,under,-0.0009,0.0097,0.0045,0.8825,0.0035
+E2,Sparkov 2019 -> 2020,rf,weights,0.0116,0.0097,0.0045,0.8825,0.0035
+E2,Sparkov 2019 -> 2020,xgb,none,0.0379,0.0097,0.0045,0.8825,0.0035
+E2,Sparkov 2019 -> 2020,xgb,smote,0.0122,0.0097,0.0045,0.8825,0.0035
+E2,Sparkov 2019 -> 2020,xgb,under,0.0309,0.0097,0.0045,0.8825,0.0035
+E2,Sparkov 2019 -> 2020,xgb,weights,0.0071,0.0097,0.0045,0.8825,0.0035
+E2,Sparkov 2020 -> 2019,lgbm,none,0.1051,0.0065,0.0031,0.7394,0.0008
+E2,Sparkov 2020 -> 2019,lgbm,smote,0.0087,0.0065,0.0031,0.7394,0.0008
+E2,Sparkov 2020 -> 2019,lgbm,under,-0.0007,0.0065,0.0031,0.7394,0.0008
+E2,Sparkov 2020 -> 2019,lgbm,weights,0.0179,0.0065,0.0031,0.7394,0.0008
+E2,Sparkov 2020 -> 2019,lr,none,0.0063,0.0065,0.0031,0.7394,0.0008
+E2,Sparkov 2020 -> 2019,lr,smote,-0.0096,0.0065,0.0031,0.7394,0.0008
+E2,Sparkov 2020 -> 2019,lr,under,0.0013,0.0065,0.0031,0.7394,0.0008
+E2,Sparkov 2020 -> 2019,lr,weights,-0.0101,0.0065,0.0031,0.7394,0.0008
+E2,Sparkov 2020 -> 2019,mlp,none,0.0049,0.0065,0.0031,0.7394,0.0008
+E2,Sparkov 2020 -> 2019,mlp,smote,0.0149,0.0065,0.0031,0.7394,0.0008
+E2,Sparkov 2020 -> 2019,mlp,under,0.094,0.0065,0.0031,0.7394,0.0008
+E2,Sparkov 2020 -> 2019,mlp,weights,0.0101,0.0065,0.0031,0.7394,0.0008
+E2,Sparkov 2020 -> 2019,rf,none,-0.0007,0.0065,0.0031,0.7394,0.0008
+E2,Sparkov 2020 -> 2019,rf,smote,0.0137,0.0065,0.0031,0.7394,0.0008
+E2,Sparkov 2020 -> 2019,rf,under,0.0155,0.0065,0.0031,0.7394,0.0008
+E2,Sparkov 2020 -> 2019,rf,weights,0.0052,0.0065,0.0031,0.7394,0.0008
+E2,Sparkov 2020 -> 2019,xgb,none,0.0064,0.0065,0.0031,0.7394,0.0008
+E2,Sparkov 2020 -> 2019,xgb,smote,0.0116,0.0065,0.0031,0.7394,0.0008
+E2,Sparkov 2020 -> 2019,xgb,under,-0.0029,0.0065,0.0031,0.7394,0.0008
+E2,Sparkov 2020 -> 2019,xgb,weights,0.0151,0.0065,0.0031,0.7394,0.0008
+E2,IEEE-CIS first -> second,lgbm,none,0.0713,0.0819,0.0229,0.9358,0.0072
+E2,IEEE-CIS first -> second,lgbm,smote,0.0773,0.0819,0.0229,0.9358,0.0072
+E2,IEEE-CIS first -> second,lgbm,under,0.0639,0.0819,0.0229,0.9358,0.0072
+E2,IEEE-CIS first -> second,lgbm,weights,0.0741,0.0819,0.0229,0.9358,0.0072
+E2,IEEE-CIS first -> second,lr,none,0.0632,0.0819,0.0229,0.9358,0.0072
+E2,IEEE-CIS first -> second,lr,smote,0.1071,0.0819,0.0229,0.9358,0.0072
+E2,IEEE-CIS first -> second,lr,under,0.0666,0.0819,0.0229,0.9358,0.0072
+E2,IEEE-CIS first -> second,lr,weights,0.0919,0.0819,0.0229,0.9358,0.0072
+E2,IEEE-CIS first -> second,mlp,none,0.1342,0.0819,0.0229,0.9358,0.0072
+E2,IEEE-CIS first -> second,mlp,smote,0.095,0.0819,0.0229,0.9358,0.0072
+E2,IEEE-CIS first -> second,mlp,under,0.0507,0.0819,0.0229,0.9358,0.0072
+E2,IEEE-CIS first -> second,mlp,weights,0.1045,0.0819,0.0229,0.9358,0.0072
+E2,IEEE-CIS first -> second,rf,none,0.1071,0.0819,0.0229,0.9358,0.0072
+E2,IEEE-CIS first -> second,rf,smote,0.0874,0.0819,0.0229,0.9358,0.0072
+E2,IEEE-CIS first -> second,rf,under,0.0502,0.0819,0.0229,0.9358,0.0072
+E2,IEEE-CIS first -> second,rf,weights,0.0656,0.0819,0.0229,0.9358,0.0072
+E2,IEEE-CIS first -> second,xgb,none,0.078,0.0819,0.0229,0.9358,0.0072
+E2,IEEE-CIS first -> second,xgb,smote,0.0793,0.0819,0.0229,0.9358,0.0072
+E2,IEEE-CIS first -> second,xgb,under,0.0664,0.0819,0.0229,0.9358,0.0072
+E2,IEEE-CIS first -> second,xgb,weights,0.0714,0.0819,0.0229,0.9358,0.0072
+E2,IEEE-CIS second -> first,lgbm,none,0.0053,0.0303,0.0031,0.8591,0.0024
+E2,IEEE-CIS second -> first,lgbm,smote,-0.0088,0.0303,0.0031,0.8591,0.0024
+E2,IEEE-CIS second -> first,lgbm,under,-0.0138,0.0303,0.0031,0.8591,0.0024
+E2,IEEE-CIS second -> first,lgbm,weights,-0.0041,0.0303,0.0031,0.8591,0.0024
+E2,IEEE-CIS second -> first,lr,none,-0.1036,0.0303,0.0031,0.8591,0.0024
+E2,IEEE-CIS second -> first,lr,smote,-0.1399,0.0303,0.0031,0.8591,0.0024
+E2,IEEE-CIS second -> first,lr,under,-0.1411,0.0303,0.0031,0.8591,0.0024
+E2,IEEE-CIS second -> first,lr,weights,-0.1359,0.0303,0.0031,0.8591,0.0024
+E2,IEEE-CIS second -> first,mlp,none,-0.0159,0.0303,0.0031,0.8591,0.0024
+E2,IEEE-CIS second -> first,mlp,smote,0.0017,0.0303,0.0031,0.8591,0.0024
+E2,IEEE-CIS second -> first,mlp,under,-0.0577,0.0303,0.0031,0.8591,0.0024
+E2,IEEE-CIS second -> first,mlp,weights,-0.0231,0.0303,0.0031,0.8591,0.0024
+E2,IEEE-CIS second -> first,rf,none,0.0128,0.0303,0.0031,0.8591,0.0024
+E2,IEEE-CIS second -> first,rf,smote,0.0132,0.0303,0.0031,0.8591,0.0024
+E2,IEEE-CIS second -> first,rf,under,-0.0116,0.0303,0.0031,0.8591,0.0024
+E2,IEEE-CIS second -> first,rf,weights,0.019,0.0303,0.0031,0.8591,0.0024
+E2,IEEE-CIS second -> first,xgb,none,0.0083,0.0303,0.0031,0.8591,0.0024
+E2,IEEE-CIS second -> first,xgb,smote,-0.0036,0.0303,0.0031,0.8591,0.0024
+E2,IEEE-CIS second -> first,xgb,under,-0.0097,0.0303,0.0031,0.8591,0.0024
+E2,IEEE-CIS second -> first,xgb,weights,-0.004,0.0303,0.0031,0.8591,0.0024
+E2,Lending Club early -> late,lgbm,none,0.0277,0.0486,0.0193,1.0,0.0193
+E2,Lending Club early -> late,lgbm,smote,0.021,0.0486,0.0193,1.0,0.0193
+E2,Lending Club early -> late,lgbm,under,0.0285,0.0486,0.0193,1.0,0.0193
+E2,Lending Club early -> late,lgbm,weights,0.0285,0.0486,0.0193,1.0,0.0193
+E2,Lending Club early -> late,lr,none,0.0175,0.0486,0.0193,1.0,0.0193
+E2,Lending Club early -> late,lr,smote,0.0242,0.0486,0.0193,1.0,0.0193
+E2,Lending Club early -> late,lr,under,0.0184,0.0486,0.0193,1.0,0.0193
+E2,Lending Club early -> late,lr,weights,0.0182,0.0486,0.0193,1.0,0.0193
+E2,Lending Club early -> late,mlp,none,0.0323,0.0486,0.0193,1.0,0.0193
+E2,Lending Club early -> late,mlp,smote,0.0197,0.0486,0.0193,1.0,0.0193
+E2,Lending Club early -> late,mlp,under,0.0304,0.0486,0.0193,1.0,0.0193
+E2,Lending Club early -> late,mlp,weights,0.0245,0.0486,0.0193,1.0,0.0193
+E2,Lending Club early -> late,rf,none,0.0214,0.0486,0.0193,1.0,0.0193
+E2,Lending Club early -> late,rf,smote,0.0192,0.0486,0.0193,1.0,0.0193
+E2,Lending Club early -> late,rf,under,0.0172,0.0486,0.0193,1.0,0.0193
+E2,Lending Club early -> late,rf,weights,0.0204,0.0486,0.0193,1.0,0.0193
+E2,Lending Club early -> late,xgb,none,0.0276,0.0486,0.0193,1.0,0.0193
+E2,Lending Club early -> late,xgb,smote,0.0228,0.0486,0.0193,1.0,0.0193
+E2,Lending Club early -> late,xgb,under,0.0286,0.0486,0.0193,1.0,0.0193
+E2,Lending Club early -> late,xgb,weights,0.0282,0.0486,0.0193,1.0,0.0193
+E2,Lending Club late -> early,lgbm,none,-0.0081,0.0231,0.0067,0.9911,0.0248
+E2,Lending Club late -> early,lgbm,smote,-0.0039,0.0231,0.0067,0.9911,0.0248
+E2,Lending Club late -> early,lgbm,under,-0.0081,0.0231,0.0067,0.9911,0.0248
+E2,Lending Club late -> early,lgbm,weights,-0.0078,0.0231,0.0067,0.9911,0.0248
+E2,Lending Club late -> early,lr,none,-0.0019,0.0231,0.0067,0.9911,0.0248
+E2,Lending Club late -> early,lr,smote,-0.0054,0.0231,0.0067,0.9911,0.0248
+E2,Lending Club late -> early,lr,under,-0.0027,0.0231,0.0067,0.9911,0.0248
+E2,Lending Club late -> early,lr,weights,-0.0025,0.0231,0.0067,0.9911,0.0248
+E2,Lending Club late -> early,mlp,none,-0.008,0.0231,0.0067,0.9911,0.0248
+E2,Lending Club late -> early,mlp,smote,-0.0081,0.0231,0.0067,0.9911,0.0248
+E2,Lending Club late -> early,mlp,under,-0.0068,0.0231,0.0067,0.9911,0.0248
+E2,Lending Club late -> early,mlp,weights,-0.0043,0.0231,0.0067,0.9911,0.0248
+E2,Lending Club late -> early,rf,none,-0.0055,0.0231,0.0067,0.9911,0.0248
+E2,Lending Club late -> early,rf,smote,-0.012,0.0231,0.0067,0.9911,0.0248
+E2,Lending Club late -> early,rf,under,-0.0055,0.0231,0.0067,0.9911,0.0248
+E2,Lending Club late -> early,rf,weights,-0.0034,0.0231,0.0067,0.9911,0.0248
+E2,Lending Club late -> early,xgb,none,-0.0123,0.0231,0.0067,0.9911,0.0248
+E2,Lending Club late -> early,xgb,smote,-0.0059,0.0231,0.0067,0.9911,0.0248
+E2,Lending Club late -> early,xgb,under,-0.0099,0.0231,0.0067,0.9911,0.0248
+E2,Lending Club late -> early,xgb,weights,-0.0118,0.0231,0.0067,0.9911,0.0248
+E3,BankSim -> Sparkov,lgbm,none,0.5687,0.2149,0.3207,0.9997,0.009
+E3,BankSim -> Sparkov,lgbm,smote,0.6874,0.2149,0.3207,0.9997,0.009
+E3,BankSim -> Sparkov,lgbm,under,0.6243,0.2149,0.3207,0.9997,0.009
+E3,BankSim -> Sparkov,lgbm,weights,0.5918,0.2149,0.3207,0.9997,0.009
+E3,BankSim -> Sparkov,lr,none,0.1387,0.2149,0.3207,0.9997,0.009
+E3,BankSim -> Sparkov,lr,smote,0.0288,0.2149,0.3207,0.9997,0.009
+E3,BankSim -> Sparkov,lr,under,0.0565,0.2149,0.3207,0.9997,0.009
+E3,BankSim -> Sparkov,lr,weights,0.036,0.2149,0.3207,0.9997,0.009
+E3,BankSim -> Sparkov,mlp,none,0.7266,0.2149,0.3207,0.9997,0.009
+E3,BankSim -> Sparkov,mlp,smote,0.7255,0.2149,0.3207,0.9997,0.009
+E3,BankSim -> Sparkov,mlp,under,0.6468,0.2149,0.3207,0.9997,0.009
+E3,BankSim -> Sparkov,mlp,weights,0.7143,0.2149,0.3207,0.9997,0.009
+E3,BankSim -> Sparkov,rf,none,0.6982,0.2149,0.3207,0.9997,0.009
+E3,BankSim -> Sparkov,rf,smote,0.7066,0.2149,0.3207,0.9997,0.009
+E3,BankSim -> Sparkov,rf,under,0.5717,0.2149,0.3207,0.9997,0.009
+E3,BankSim -> Sparkov,rf,weights,0.6822,0.2149,0.3207,0.9997,0.009
+E3,BankSim -> Sparkov,xgb,none,0.6418,0.2149,0.3207,0.9997,0.009
+E3,BankSim -> Sparkov,xgb,smote,0.6942,0.2149,0.3207,0.9997,0.009
+E3,BankSim -> Sparkov,xgb,under,0.597,0.2149,0.3207,0.9997,0.009
+E3,BankSim -> Sparkov,xgb,weights,0.6584,0.2149,0.3207,0.9997,0.009
+E3,Sparkov -> BankSim,lgbm,none,0.8178,0.2234,0.8607,0.9995,0.005
+E3,Sparkov -> BankSim,lgbm,smote,0.8072,0.2234,0.8607,0.9995,0.005
+E3,Sparkov -> BankSim,lgbm,under,0.7784,0.2234,0.8607,0.9995,0.005
+E3,Sparkov -> BankSim,lgbm,weights,0.8219,0.2234,0.8607,0.9995,0.005
+E3,Sparkov -> BankSim,lr,none,0.0913,0.2234,0.8607,0.9995,0.005
+E3,Sparkov -> BankSim,lr,smote,0.4113,0.2234,0.8607,0.9995,0.005
+E3,Sparkov -> BankSim,lr,under,0.3728,0.2234,0.8607,0.9995,0.005
+E3,Sparkov -> BankSim,lr,weights,0.3966,0.2234,0.8607,0.9995,0.005
+E3,Sparkov -> BankSim,mlp,none,0.8249,0.2234,0.8607,0.9995,0.005
+E3,Sparkov -> BankSim,mlp,smote,0.7818,0.2234,0.8607,0.9995,0.005
+E3,Sparkov -> BankSim,mlp,under,0.7509,0.2234,0.8607,0.9995,0.005
+E3,Sparkov -> BankSim,mlp,weights,0.8039,0.2234,0.8607,0.9995,0.005
+E3,Sparkov -> BankSim,rf,none,0.8258,0.2234,0.8607,0.9995,0.005
+E3,Sparkov -> BankSim,rf,smote,0.7649,0.2234,0.8607,0.9995,0.005
+E3,Sparkov -> BankSim,rf,under,0.7539,0.2234,0.8607,0.9995,0.005
+E3,Sparkov -> BankSim,rf,weights,0.8138,0.2234,0.8607,0.9995,0.005
+E3,Sparkov -> BankSim,xgb,none,0.8189,0.2234,0.8607,0.9995,0.005
+E3,Sparkov -> BankSim,xgb,smote,0.8059,0.2234,0.8607,0.9995,0.005
+E3,Sparkov -> BankSim,xgb,under,0.7849,0.2234,0.8607,0.9995,0.005
+E3,Sparkov -> BankSim,xgb,weights,0.8257,0.2234,0.8607,0.9995,0.005
+E3,Lending Club -> Home Credit,lgbm,none,0.0836,0.3134,2.1278,1.0,0.0654
+E3,Lending Club -> Home Credit,lgbm,smote,0.0503,0.3134,2.1278,1.0,0.0654
+E3,Lending Club -> Home Credit,lgbm,under,0.0723,0.3134,2.1278,1.0,0.0654
+E3,Lending Club -> Home Credit,lgbm,weights,0.0832,0.3134,2.1278,1.0,0.0654
+E3,Lending Club -> Home Credit,lr,none,0.0339,0.3134,2.1278,1.0,0.0654
+E3,Lending Club -> Home Credit,lr,smote,0.0341,0.3134,2.1278,1.0,0.0654
+E3,Lending Club -> Home Credit,lr,under,0.0337,0.3134,2.1278,1.0,0.0654
+E3,Lending Club -> Home Credit,lr,weights,0.0338,0.3134,2.1278,1.0,0.0654
+E3,Lending Club -> Home Credit,mlp,none,0.036,0.3134,2.1278,1.0,0.0654
+E3,Lending Club -> Home Credit,mlp,smote,0.0498,0.3134,2.1278,1.0,0.0654
+E3,Lending Club -> Home Credit,mlp,under,0.0368,0.3134,2.1278,1.0,0.0654
+E3,Lending Club -> Home Credit,mlp,weights,0.0428,0.3134,2.1278,1.0,0.0654
+E3,Lending Club -> Home Credit,rf,none,0.0371,0.3134,2.1278,1.0,0.0654
+E3,Lending Club -> Home Credit,rf,smote,0.0369,0.3134,2.1278,1.0,0.0654
+E3,Lending Club -> Home Credit,rf,under,0.0446,0.3134,2.1278,1.0,0.0654
+E3,Lending Club -> Home Credit,rf,weights,0.0443,0.3134,2.1278,1.0,0.0654
+E3,Lending Club -> Home Credit,xgb,none,0.0683,0.3134,2.1278,1.0,0.0654
+E3,Lending Club -> Home Credit,xgb,smote,0.0432,0.3134,2.1278,1.0,0.0654
+E3,Lending Club -> Home Credit,xgb,under,0.0661,0.3134,2.1278,1.0,0.0654
+E3,Lending Club -> Home Credit,xgb,weights,0.0736,0.3134,2.1278,1.0,0.0654
+E3,Home Credit -> Lending Club,lgbm,none,0.0283,0.3132,2.4807,0.9999,0.0637
+E3,Home Credit -> Lending Club,lgbm,smote,0.039,0.3132,2.4807,0.9999,0.0637
+E3,Home Credit -> Lending Club,lgbm,under,0.073,0.3132,2.4807,0.9999,0.0637
+E3,Home Credit -> Lending Club,lgbm,weights,0.0392,0.3132,2.4807,0.9999,0.0637
+E3,Home Credit -> Lending Club,lr,none,0.0209,0.3132,2.4807,0.9999,0.0637
+E3,Home Credit -> Lending Club,lr,smote,0.0225,0.3132,2.4807,0.9999,0.0637
+E3,Home Credit -> Lending Club,lr,under,0.0231,0.3132,2.4807,0.9999,0.0637
+E3,Home Credit -> Lending Club,lr,weights,0.0223,0.3132,2.4807,0.9999,0.0637
+E3,Home Credit -> Lending Club,mlp,none,0.0578,0.3132,2.4807,0.9999,0.0637
+E3,Home Credit -> Lending Club,mlp,smote,0.0907,0.3132,2.4807,0.9999,0.0637
+E3,Home Credit -> Lending Club,mlp,under,0.0843,0.3132,2.4807,0.9999,0.0637
+E3,Home Credit -> Lending Club,mlp,weights,0.1112,0.3132,2.4807,0.9999,0.0637
+E3,Home Credit -> Lending Club,rf,none,0.0492,0.3132,2.4807,0.9999,0.0637
+E3,Home Credit -> Lending Club,rf,smote,0.0046,0.3132,2.4807,0.9999,0.0637
+E3,Home Credit -> Lending Club,rf,under,0.043,0.3132,2.4807,0.9999,0.0637
+E3,Home Credit -> Lending Club,rf,weights,0.0271,0.3132,2.4807,0.9999,0.0637
+E3,Home Credit -> Lending Club,xgb,none,0.0646,0.3132,2.4807,0.9999,0.0637
+E3,Home Credit -> Lending Club,xgb,smote,0.0418,0.3132,2.4807,0.9999,0.0637
+E3,Home Credit -> Lending Club,xgb,under,0.0647,0.3132,2.4807,0.9999,0.0637
+E3,Home Credit -> Lending Club,xgb,weights,0.0219,0.3132,2.4807,0.9999,0.0637

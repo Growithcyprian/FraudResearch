@@ -1,0 +1,5 @@
+Shift measure,Spearman rho (12 directions),95% CI,p,rho (all 240 points),p (all points)
+mean_ks,0.741,0.33 to 0.88,0.0058,0.593,3.8e-24
+mean_psi,0.72,0.24 to 0.91,0.0082,0.567,7.7e-22
+domain_auc,0.622,0.01 to 0.89,0.031,0.437,1.3e-12
+rate_change,0.385,-0.25 to 0.76,0.22,0.22,0.00061
