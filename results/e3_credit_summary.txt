@@ -1,0 +1,56 @@
+Loaded 600 rows (5 seeds)
+
+Chance level (positive rate of each test set): Lending Club 0.1472, Home Credit 0.0835
+
+Lending Club -> Home Credit: median over 20 combinations: harmonised in-domain 0.129, cross 0.083, shift loss 0.044; combinations with cross below 2x chance: 20/20; best cross: XGBoost, SMOTE = 0.091
+Home Credit -> Lending Club: median over 20 combinations: harmonised in-domain 0.220, cross 0.170, shift loss 0.040; combinations with cross below 2x chance: 20/20; best cross: XGBoost, class weights = 0.203
+
+Table 7. Cross-dataset transfer (E3), PR-AUC, mean over seeds
+           Source -> target                   Model Full-feature in-domain Harmonised in-domain Cross-dataset Harmonisation loss Shift loss   Cross 95% CI Cross / chance
+Lending Club -> Home Credit      MLP, undersampling                  0.210                0.123         0.087              0.086      0.037 0.084 to 0.090           1.0x
+Home Credit -> Lending Club LightGBM, class weights                  0.279                0.232         0.192              0.048      0.039 0.192 to 0.192           1.3x
+
+All combinations (seed means)
+                  direction               model      strategy  src_in  harm_in  cross  full_in  harm_loss  shift_loss
+Lending Club -> Home Credit            LightGBM          none   0.231    0.162  0.078    0.254      0.092       0.084
+Lending Club -> Home Credit            LightGBM         SMOTE   0.212    0.139  0.089    0.241      0.102       0.050
+Lending Club -> Home Credit            LightGBM undersampling   0.257    0.157  0.085    0.246      0.089       0.072
+Lending Club -> Home Credit            LightGBM class weights   0.232    0.163  0.080    0.256      0.092       0.083
+Lending Club -> Home Credit Logistic regression          none   0.187    0.112  0.078    0.229      0.118       0.034
+Lending Club -> Home Credit Logistic regression         SMOTE   0.187    0.112  0.077    0.220      0.108       0.034
+Lending Club -> Home Credit Logistic regression undersampling   0.187    0.111  0.078    0.225      0.114       0.034
+Lending Club -> Home Credit Logistic regression class weights   0.187    0.112  0.078    0.226      0.115       0.034
+Lending Club -> Home Credit                 MLP          none   0.260    0.120  0.084    0.214      0.094       0.036
+Lending Club -> Home Credit                 MLP         SMOTE   0.260    0.133  0.083    0.147      0.014       0.050
+Lending Club -> Home Credit                 MLP undersampling   0.263    0.123  0.087    0.210      0.086       0.037
+Lending Club -> Home Credit                 MLP class weights   0.261    0.130  0.087    0.216      0.086       0.043
+Lending Club -> Home Credit       Random forest          none   0.204    0.126  0.089    0.218      0.092       0.037
+Lending Club -> Home Credit       Random forest         SMOTE   0.166    0.112  0.075    0.187      0.075       0.037
+Lending Club -> Home Credit       Random forest undersampling   0.216    0.127  0.083    0.210      0.083       0.045
+Lending Club -> Home Credit       Random forest class weights   0.198    0.124  0.080    0.216      0.092       0.044
+Lending Club -> Home Credit             XGBoost          none   0.249    0.158  0.090    0.252      0.094       0.068
+Lending Club -> Home Credit             XGBoost         SMOTE   0.197    0.135  0.091    0.243      0.109       0.043
+Lending Club -> Home Credit             XGBoost undersampling   0.234    0.149  0.083    0.241      0.092       0.066
+Lending Club -> Home Credit             XGBoost class weights   0.225    0.160  0.086    0.247      0.088       0.074
+Home Credit -> Lending Club            LightGBM          none   0.162    0.231  0.203    0.279      0.048       0.028
+Home Credit -> Lending Club            LightGBM         SMOTE   0.139    0.212  0.173    0.277      0.066       0.039
+Home Credit -> Lending Club            LightGBM undersampling   0.157    0.257  0.184    0.277      0.020       0.073
+Home Credit -> Lending Club            LightGBM class weights   0.163    0.232  0.192    0.279      0.048       0.039
+Home Credit -> Lending Club Logistic regression          none   0.112    0.187  0.166    0.269      0.083       0.021
+Home Credit -> Lending Club Logistic regression         SMOTE   0.112    0.187  0.165    0.267      0.079       0.022
+Home Credit -> Lending Club Logistic regression undersampling   0.111    0.187  0.164    0.269      0.082       0.023
+Home Credit -> Lending Club Logistic regression class weights   0.112    0.187  0.165    0.270      0.082       0.022
+Home Credit -> Lending Club                 MLP          none   0.120    0.260  0.202    0.275      0.015       0.058
+Home Credit -> Lending Club                 MLP         SMOTE   0.133    0.260  0.169    0.224     -0.036       0.091
+Home Credit -> Lending Club                 MLP undersampling   0.123    0.263  0.178    0.273      0.010       0.084
+Home Credit -> Lending Club                 MLP class weights   0.130    0.261  0.150    0.275      0.014       0.111
+Home Credit -> Lending Club       Random forest          none   0.126    0.204  0.155    0.260      0.056       0.049
+Home Credit -> Lending Club       Random forest         SMOTE   0.112    0.166  0.161    0.223      0.057       0.005
+Home Credit -> Lending Club       Random forest undersampling   0.127    0.216  0.173    0.263      0.047       0.043
+Home Credit -> Lending Club       Random forest class weights   0.124    0.198  0.171    0.263      0.065       0.027
+Home Credit -> Lending Club             XGBoost          none   0.158    0.249  0.185    0.277      0.027       0.065
+Home Credit -> Lending Club             XGBoost         SMOTE   0.135    0.197  0.155    0.266      0.069       0.042
+Home Credit -> Lending Club             XGBoost undersampling   0.149    0.234  0.169    0.271      0.037       0.065
+Home Credit -> Lending Club             XGBoost class weights   0.160    0.225  0.203    0.277      0.052       0.022
+
+Saved results/table7_e3_credit.csv and results/s2_e3_credit.csv
