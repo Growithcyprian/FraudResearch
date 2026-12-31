@@ -1,0 +1,8 @@
+Fix,BankSim -> Sparkov,Sparkov -> BankSim,Lending Club -> Home Credit,Home Credit -> Lending Club
+Gap (in-domain F1 - cross F1),0.676,0.776,0.041,0.308
+Threshold re-tuned on 1% target labels,27%,3%,7%,88%
+Retrain with 1% target labels,49%,27%,-178%,100%
+Retrain with 5% target labels,75%,61%,-28%,103%
+Retrain with 10% target labels,83%,71%,-161%,102%
+Importance weighting,3%,-0%,-163%,-5%
+Quantile normalisation,30%,2%,-32%,67%

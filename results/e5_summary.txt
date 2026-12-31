@@ -1,0 +1,37 @@
+Loaded 160 rows; seeds per direction: {'BankSim -> Sparkov': 5, 'Home Credit -> Lending Club': 5, 'Lending Club -> Home Credit': 5, 'Sparkov -> BankSim': 5}
+
+Mean F1 on the target test rows
+direction   BankSim -> Sparkov  Sparkov -> BankSim  Lending Club -> Home Credit  Home Credit -> Lending Club
+fix                                                                                                         
+cross                    0.039               0.005                        0.155                        0.014
+in_domain                0.714               0.781                        0.196                        0.323
+threshold                0.220               0.030                        0.158                        0.286
+retrain_1                0.367               0.213                        0.083                        0.323
+retrain_5                0.546               0.476                        0.144                        0.332
+retrain_10               0.602               0.553                        0.090                        0.329
+importance               0.060               0.005                        0.089                        0.000
+quantile                 0.239               0.023                        0.142                        0.219
+
+Mean PR-AUC on the target test rows
+direction   BankSim -> Sparkov  Sparkov -> BankSim  Lending Club -> Home Credit  Home Credit -> Lending Club
+fix                                                                                                         
+cross                    0.102               0.010                        0.087                        0.192
+in_domain                0.760               0.835                        0.123                        0.232
+threshold                0.102               0.010                        0.087                        0.192
+retrain_1                0.295               0.117                        0.096                        0.238
+retrain_5                0.521               0.457                        0.107                        0.251
+retrain_10               0.600               0.591                        0.111                        0.247
+importance               0.061               0.009                        0.083                        0.185
+quantile                 0.175               0.013                        0.077                        0.176
+
+Table 8. Share of the cross-dataset F1 gap recovered by each fix (n/r: gap < 0.02)
+                                   Fix BankSim -> Sparkov Sparkov -> BankSim Lending Club -> Home Credit Home Credit -> Lending Club
+         Gap (in-domain F1 - cross F1)              0.676              0.776                       0.041                       0.308
+Threshold re-tuned on 1% target labels                27%                 3%                          7%                         88%
+         Retrain with 1% target labels                49%                27%                       -178%                        100%
+         Retrain with 5% target labels                75%                61%                        -28%                        103%
+        Retrain with 10% target labels                83%                71%                       -161%                        102%
+                  Importance weighting                 3%                -0%                       -163%                         -5%
+                Quantile normalisation                30%                 2%                        -32%                         67%
+
+Saved results/table8_e5.csv and results/s2_e5.csv

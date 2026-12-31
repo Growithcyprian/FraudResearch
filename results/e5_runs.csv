@@ -1,0 +1,161 @@
+pair,direction,model,strategy,seed,fix,f1,pr_auc,seconds
+fraud,BankSim -> Sparkov,xgb,weights,0,cross,0.038607641171743735,0.10201059397740626,43.5
+fraud,BankSim -> Sparkov,xgb,weights,0,threshold,0.22316076294277928,0.10201059397740626,47.3
+fraud,BankSim -> Sparkov,xgb,weights,0,in_domain,0.7141818181818181,0.7603863727032799,95.7
+fraud,BankSim -> Sparkov,xgb,weights,0,retrain_1,0.3460207612456747,0.2617673713612812,30.4
+fraud,BankSim -> Sparkov,xgb,weights,0,retrain_5,0.5570145127850725,0.504570908690622,26.6
+fraud,BankSim -> Sparkov,xgb,weights,0,retrain_10,0.5923611111111111,0.5838657134665257,167.0
+fraud,BankSim -> Sparkov,xgb,weights,0,importance,0.053195287397358085,0.06596195928859477,209.0
+fraud,BankSim -> Sparkov,xgb,weights,0,quantile,0.23859881031064112,0.17478497799433101,23.6
+fraud,BankSim -> Sparkov,xgb,weights,1,cross,0.038607641171743735,0.10201059397740626,354.2
+fraud,BankSim -> Sparkov,xgb,weights,1,threshold,0.22140457526795712,0.10201059397740626,355.2
+fraud,BankSim -> Sparkov,xgb,weights,1,in_domain,0.7141818181818181,0.7603863727032799,66.1
+fraud,BankSim -> Sparkov,xgb,weights,1,retrain_1,0.3530661003451022,0.27809083970490434,16.1
+fraud,BankSim -> Sparkov,xgb,weights,1,retrain_5,0.5206117021276596,0.4906247955474887,17.4
+fraud,BankSim -> Sparkov,xgb,weights,1,retrain_10,0.6128680479825518,0.6098636985642208,19.7
+fraud,BankSim -> Sparkov,xgb,weights,1,importance,0.06189808879215242,0.043667199054948286,22.1
+fraud,BankSim -> Sparkov,xgb,weights,1,quantile,0.23859881031064112,0.17478497799433101,14.7
+fraud,BankSim -> Sparkov,xgb,weights,2,cross,0.038607641171743735,0.10201059397740626,14.3
+fraud,BankSim -> Sparkov,xgb,weights,2,threshold,0.22400224845418776,0.10201059397740626,14.8
+fraud,BankSim -> Sparkov,xgb,weights,2,in_domain,0.7141818181818181,0.7603863727032799,44.7
+fraud,BankSim -> Sparkov,xgb,weights,2,retrain_1,0.39412157648630597,0.3035479366389103,15.0
+fraud,BankSim -> Sparkov,xgb,weights,2,retrain_5,0.5505761843790012,0.5639896873099851,17.1
+fraud,BankSim -> Sparkov,xgb,weights,2,retrain_10,0.6002865329512894,0.5886645224661263,18.6
+fraud,BankSim -> Sparkov,xgb,weights,2,importance,0.06141648423170227,0.06538510885109959,21.8
+fraud,BankSim -> Sparkov,xgb,weights,2,quantile,0.23859881031064112,0.17478497799433101,15.6
+fraud,BankSim -> Sparkov,xgb,weights,3,cross,0.038607641171743735,0.10201059397740626,19.1
+fraud,BankSim -> Sparkov,xgb,weights,3,threshold,0.21124705354136267,0.10201059397740626,20.0
+fraud,BankSim -> Sparkov,xgb,weights,3,in_domain,0.7141818181818181,0.7603863727032799,51.0
+fraud,BankSim -> Sparkov,xgb,weights,3,retrain_1,0.3561181434599156,0.32513818770162856,15.2
+fraud,BankSim -> Sparkov,xgb,weights,3,retrain_5,0.5580898075552387,0.5124353102475427,16.8
+fraud,BankSim -> Sparkov,xgb,weights,3,retrain_10,0.5965034965034965,0.6150504410330734,19.0
+fraud,BankSim -> Sparkov,xgb,weights,3,importance,0.06685849148103844,0.05924263210443988,22.3
+fraud,BankSim -> Sparkov,xgb,weights,3,quantile,0.23859881031064112,0.17478497799433101,16.9
+fraud,BankSim -> Sparkov,xgb,weights,4,cross,0.038607641171743735,0.10201059397740626,13.5
+fraud,BankSim -> Sparkov,xgb,weights,4,threshold,0.21996060407091267,0.10201059397740626,13.9
+fraud,BankSim -> Sparkov,xgb,weights,4,in_domain,0.7141818181818181,0.7603863727032799,43.6
+fraud,BankSim -> Sparkov,xgb,weights,4,retrain_1,0.38508474576271184,0.3065016130428634,14.8
+fraud,BankSim -> Sparkov,xgb,weights,4,retrain_5,0.5428663862827564,0.5309799907269235,16.2
+fraud,BankSim -> Sparkov,xgb,weights,4,retrain_10,0.6068343972962824,0.6047923062961645,19.4
+fraud,BankSim -> Sparkov,xgb,weights,4,importance,0.05819001973498732,0.072012020138057,20.5
+fraud,BankSim -> Sparkov,xgb,weights,4,quantile,0.23859881031064112,0.17478497799433101,14.7
+fraud,Sparkov -> BankSim,rf,none,0,cross,0.005184788430637386,0.009316105261594737,246.1
+fraud,Sparkov -> BankSim,rf,none,0,threshold,0.029175827440727317,0.009316105261594737,246.5
+fraud,Sparkov -> BankSim,rf,none,0,in_domain,0.7849508336896109,0.8366513207433938,50.3
+fraud,Sparkov -> BankSim,rf,none,0,retrain_1,0.202425142291512,0.11044557015210091,288.0
+fraud,Sparkov -> BankSim,rf,none,0,retrain_5,0.46420215255030417,0.4488647493674207,272.3
+fraud,Sparkov -> BankSim,rf,none,0,retrain_10,0.5669028761984161,0.5910554972720616,289.4
+fraud,Sparkov -> BankSim,rf,none,0,importance,0.0038385287046020164,0.009190161596690734,244.1
+fraud,Sparkov -> BankSim,rf,none,0,quantile,0.02457457933263618,0.012495111217183122,270.5
+fraud,Sparkov -> BankSim,rf,none,1,cross,0.005645095312116502,0.009537167316124579,312.5
+fraud,Sparkov -> BankSim,rf,none,1,threshold,0.03065698102339275,0.009537167316124579,312.9
+fraud,Sparkov -> BankSim,rf,none,1,in_domain,0.7809202195018995,0.8339451088885459,31.2
+fraud,Sparkov -> BankSim,rf,none,1,retrain_1,0.20440354912914888,0.11627696937848288,250.7
+fraud,Sparkov -> BankSim,rf,none,1,retrain_5,0.4658536585365854,0.4418786763145991,383.2
+fraud,Sparkov -> BankSim,rf,none,1,retrain_10,0.5572187349106712,0.5848486943096691,393.0
+fraud,Sparkov -> BankSim,rf,none,1,importance,0.0070001637465203865,0.009215534636498272,239.4
+fraud,Sparkov -> BankSim,rf,none,1,quantile,0.021902501730445962,0.012951922240591086,252.7
+fraud,Sparkov -> BankSim,rf,none,2,cross,0.005098789037603569,0.010310005411004016,239.4
+fraud,Sparkov -> BankSim,rf,none,2,threshold,0.03127963558913608,0.010310005411004016,239.7
+fraud,Sparkov -> BankSim,rf,none,2,in_domain,0.7818791946308725,0.8362737740357434,32.2
+fraud,Sparkov -> BankSim,rf,none,2,retrain_1,0.19973009446693657,0.11462406900108836,289.1
+fraud,Sparkov -> BankSim,rf,none,2,retrain_5,0.4961366409109394,0.4855735103495913,303.6
+fraud,Sparkov -> BankSim,rf,none,2,retrain_10,0.5766488413547237,0.5890883021224852,320.7
+fraud,Sparkov -> BankSim,rf,none,2,importance,0.006327563683866754,0.009360490572783013,274.6
+fraud,Sparkov -> BankSim,rf,none,2,quantile,0.0214830915432442,0.01283472710669196,312.5
+fraud,Sparkov -> BankSim,rf,none,3,cross,0.005718192553918826,0.009500750420011559,281.4
+fraud,Sparkov -> BankSim,rf,none,3,threshold,0.029678235960295785,0.009500750420011559,282.0
+fraud,Sparkov -> BankSim,rf,none,3,in_domain,0.7788501888375997,0.8340681075357881,39.6
+fraud,Sparkov -> BankSim,rf,none,3,retrain_1,0.2151394422310757,0.10820534949887921,308.0
+fraud,Sparkov -> BankSim,rf,none,3,retrain_5,0.4840182648401826,0.4575165074479345,305.7
+fraud,Sparkov -> BankSim,rf,none,3,retrain_10,0.562132851333032,0.5891917010965255,330.2
+fraud,Sparkov -> BankSim,rf,none,3,importance,0.005701088200411976,0.009536159790624594,279.1
+fraud,Sparkov -> BankSim,rf,none,3,quantile,0.02528000780849662,0.012815235971609693,295.4
+fraud,Sparkov -> BankSim,rf,none,4,cross,0.00486077646713738,0.009529790719981448,273.6
+fraud,Sparkov -> BankSim,rf,none,4,threshold,0.03154865418058142,0.009529790719981448,274.2
+fraud,Sparkov -> BankSim,rf,none,4,in_domain,0.7791771620486986,0.8362924886875143,36.2
+fraud,Sparkov -> BankSim,rf,none,4,retrain_1,0.24557116676847893,0.13439886492735845,332.9
+fraud,Sparkov -> BankSim,rf,none,4,retrain_5,0.46817599316531394,0.45246729883894743,306.9
+fraud,Sparkov -> BankSim,rf,none,4,retrain_10,0.5034965034965035,0.6024920658987739,336.7
+fraud,Sparkov -> BankSim,rf,none,4,importance,0.0030637783723138,0.00939926836424793,286.0
+fraud,Sparkov -> BankSim,rf,none,4,quantile,0.023106483203173423,0.012718178044574821,303.8
+credit,Lending Club -> Home Credit,mlp,under,0,cross,0.15407073186915268,0.08521300080194283,60.2
+credit,Lending Club -> Home Credit,mlp,under,0,threshold,0.15319946195234435,0.08521300080194283,60.3
+credit,Lending Club -> Home Credit,mlp,under,0,in_domain,0.1949027193082262,0.12300170089327533,12.0
+credit,Lending Club -> Home Credit,mlp,under,0,retrain_1,0.13074895859899685,0.10017113498113128,84.2
+credit,Lending Club -> Home Credit,mlp,under,0,retrain_5,0.1773631693924544,0.11071247513041595,54.1
+credit,Lending Club -> Home Credit,mlp,under,0,retrain_10,0.016042780748663103,0.10948110843665268,113.7
+credit,Lending Club -> Home Credit,mlp,under,0,importance,0.16497418454988133,0.08610774210620849,357.8
+credit,Lending Club -> Home Credit,mlp,under,0,quantile,0.14282559081204446,0.07703021913105663,97.1
+credit,Lending Club -> Home Credit,mlp,under,1,cross,0.15457648261404391,0.09045048159879532,51.7
+credit,Lending Club -> Home Credit,mlp,under,1,threshold,0.15970791986519378,0.09045048159879532,51.8
+credit,Lending Club -> Home Credit,mlp,under,1,in_domain,0.19605659939689168,0.12192285050338787,8.1
+credit,Lending Club -> Home Credit,mlp,under,1,retrain_1,0.10651857246904589,0.0973915721651684,53.8
+credit,Lending Club -> Home Credit,mlp,under,1,retrain_5,0.1730791317330883,0.10833959094553247,4806.3
+credit,Lending Club -> Home Credit,mlp,under,1,retrain_10,0.1713079483640497,0.1150870957852004,137.4
+credit,Lending Club -> Home Credit,mlp,under,1,importance,0.006128702757916241,0.08224389578673716,528.1
+credit,Lending Club -> Home Credit,mlp,under,1,quantile,0.14070726134896194,0.07670115046562956,92.6
+credit,Lending Club -> Home Credit,mlp,under,2,cross,0.15659414934842558,0.09063399595264354,35.0
+credit,Lending Club -> Home Credit,mlp,under,2,threshold,0.16061606160616063,0.09063399595264354,35.2
+credit,Lending Club -> Home Credit,mlp,under,2,in_domain,0.19565921606737932,0.12334747817008604,12.1
+credit,Lending Club -> Home Credit,mlp,under,2,retrain_1,0.0697084917617237,0.0998441283821355,365.7
+credit,Lending Club -> Home Credit,mlp,under,2,retrain_5,0.1700775390873268,0.10832732554687262,45.9
+credit,Lending Club -> Home Credit,mlp,under,2,retrain_10,0.10859613428280773,0.11343266734250623,44.7
+credit,Lending Club -> Home Credit,mlp,under,2,importance,0.08970473634080872,0.0791521461980377,160.6
+credit,Lending Club -> Home Credit,mlp,under,2,quantile,0.14156795018364915,0.07553514242913492,84.5
+credit,Lending Club -> Home Credit,mlp,under,3,cross,0.15407087725122418,0.0859641807916471,53.1
+credit,Lending Club -> Home Credit,mlp,under,3,threshold,0.15784823391620606,0.0859641807916471,53.2
+credit,Lending Club -> Home Credit,mlp,under,3,in_domain,0.1971078976640712,0.12629080241403368,28.4
+credit,Lending Club -> Home Credit,mlp,under,3,retrain_1,0.06333498268184068,0.08929653628046211,63.7
+credit,Lending Club -> Home Credit,mlp,under,3,retrain_5,0.03611111111111111,0.10394749984438045,51.6
+credit,Lending Club -> Home Credit,mlp,under,3,retrain_10,0.07145995021232977,0.1045157186978412,57.7
+credit,Lending Club -> Home Credit,mlp,under,3,importance,0.16583893538208258,0.08539817838206894,135.0
+credit,Lending Club -> Home Credit,mlp,under,3,quantile,0.14493269891351365,0.07844826423516688,60.6
+credit,Lending Club -> Home Credit,mlp,under,4,cross,0.1568098554692218,0.08062274483669152,64.7
+credit,Lending Club -> Home Credit,mlp,under,4,threshold,0.15990719257540603,0.08062274483669152,64.7
+credit,Lending Club -> Home Credit,mlp,under,4,in_domain,0.19549207766123633,0.12219271346311708,6.8
+credit,Lending Club -> Home Credit,mlp,under,4,retrain_1,0.043390042141407834,0.09497850846403005,63.0
+credit,Lending Club -> Home Credit,mlp,under,4,retrain_5,0.16314117726566196,0.10590476744718079,384.2
+credit,Lending Club -> Home Credit,mlp,under,4,retrain_10,0.08102092298560618,0.11480696111670935,124.4
+credit,Lending Club -> Home Credit,mlp,under,4,importance,0.01887134821266558,0.07972705909040935,137.8
+credit,Lending Club -> Home Credit,mlp,under,4,quantile,0.14135055783910747,0.07504842491213658,66.0
+credit,Home Credit -> Lending Club,lgbm,weights,0,cross,0.014374323126907552,0.19235141681035045,6.2
+credit,Home Credit -> Lending Club,lgbm,weights,0,threshold,0.3049856116791054,0.19235141681035045,6.4
+credit,Home Credit -> Lending Club,lgbm,weights,0,in_domain,0.32605428344089826,0.2328919811827951,10.9
+credit,Home Credit -> Lending Club,lgbm,weights,0,retrain_1,0.32609726040382975,0.23931847602466227,9.0
+credit,Home Credit -> Lending Club,lgbm,weights,0,retrain_5,0.3380580061601929,0.25639123824445226,6.5
+credit,Home Credit -> Lending Club,lgbm,weights,0,retrain_10,0.34021077218252094,0.259152180943875,9.0
+credit,Home Credit -> Lending Club,lgbm,weights,0,importance,0.0,0.1807324148609162,8.6
+credit,Home Credit -> Lending Club,lgbm,weights,0,quantile,0.21934138657842847,0.17556684786293833,5.7
+credit,Home Credit -> Lending Club,lgbm,weights,1,cross,0.014374323126907552,0.19235141681035045,5.4
+credit,Home Credit -> Lending Club,lgbm,weights,1,threshold,0.307037643207856,0.19235141681035045,5.6
+credit,Home Credit -> Lending Club,lgbm,weights,1,in_domain,0.31627399720934707,0.22692069904887469,10.7
+credit,Home Credit -> Lending Club,lgbm,weights,1,retrain_1,0.3267822119040948,0.23512277901330128,6.0
+credit,Home Credit -> Lending Club,lgbm,weights,1,retrain_5,0.33271621264215817,0.25343047546923136,6.6
+credit,Home Credit -> Lending Club,lgbm,weights,1,retrain_10,0.32484229422398647,0.24642249984365555,6.5
+credit,Home Credit -> Lending Club,lgbm,weights,1,importance,0.0,0.18311061602286782,8.0
+credit,Home Credit -> Lending Club,lgbm,weights,1,quantile,0.21934138657842847,0.17556684786293833,6.4
+credit,Home Credit -> Lending Club,lgbm,weights,2,cross,0.014374323126907552,0.19235141681035045,5.6
+credit,Home Credit -> Lending Club,lgbm,weights,2,threshold,0.256563937976103,0.19235141681035045,5.8
+credit,Home Credit -> Lending Club,lgbm,weights,2,in_domain,0.31942301132210327,0.23265609227945067,11.7
+credit,Home Credit -> Lending Club,lgbm,weights,2,retrain_1,0.3235772357723577,0.24325892385936154,6.0
+credit,Home Credit -> Lending Club,lgbm,weights,2,retrain_5,0.3385867804678807,0.25218430184293517,5.7
+credit,Home Credit -> Lending Club,lgbm,weights,2,retrain_10,0.33920869794339126,0.25991121635165754,6.2
+credit,Home Credit -> Lending Club,lgbm,weights,2,importance,0.00020092425155716296,0.2009131053988361,7.9
+credit,Home Credit -> Lending Club,lgbm,weights,2,quantile,0.21934138657842847,0.17556684786293833,5.3
+credit,Home Credit -> Lending Club,lgbm,weights,3,cross,0.014374323126907552,0.19235141681035045,5.8
+credit,Home Credit -> Lending Club,lgbm,weights,3,threshold,0.307037643207856,0.19235141681035045,6.0
+credit,Home Credit -> Lending Club,lgbm,weights,3,in_domain,0.3263390802037392,0.2348431625620233,23.2
+credit,Home Credit -> Lending Club,lgbm,weights,3,retrain_1,0.32211061878202296,0.23171471028504628,8.1
+credit,Home Credit -> Lending Club,lgbm,weights,3,retrain_5,0.3129423938529959,0.23918610142779723,7.3
+credit,Home Credit -> Lending Club,lgbm,weights,3,retrain_10,0.31875983710995076,0.22212477000598488,8.4
+credit,Home Credit -> Lending Club,lgbm,weights,3,importance,0.0,0.1822165939233086,19.7
+credit,Home Credit -> Lending Club,lgbm,weights,3,quantile,0.21934138657842847,0.17556684786293833,10.6
+credit,Home Credit -> Lending Club,lgbm,weights,4,cross,0.014374323126907552,0.19235141681035045,13.4
+credit,Home Credit -> Lending Club,lgbm,weights,4,threshold,0.256563937976103,0.19235141681035045,13.7
+credit,Home Credit -> Lending Club,lgbm,weights,4,in_domain,0.32443198583652993,0.23036150463634886,18.4
+credit,Home Credit -> Lending Club,lgbm,weights,4,retrain_1,0.31835928085988335,0.24104496532442538,10.9
+credit,Home Credit -> Lending Club,lgbm,weights,4,retrain_5,0.3371500021073631,0.2552116406706657,8.1
+credit,Home Credit -> Lending Club,lgbm,weights,4,retrain_10,0.32368747416287724,0.24734460463432095,7.6
+credit,Home Credit -> Lending Club,lgbm,weights,4,importance,0.0005021592849251782,0.17656537760747493,9.6
+credit,Home Credit -> Lending Club,lgbm,weights,4,quantile,0.21934138657842847,0.17556684786293833,7.2
